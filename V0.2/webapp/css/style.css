@@ -1,0 +1,244 @@
+/* PowerMap — estilos do canvas, PersonCard e linhas SVG
+   Baseado no CLAUDE.md (fonte da verdade do visual Fiori) */
+
+/* ===== Canvas ===== */
+.powermap-canvas {
+  width: 100%;
+  height: calc(100vh - 140px);
+  overflow: auto;
+  position: relative;
+  background: #f5f6f7;
+}
+
+.powermap-scroll {
+  position: relative;
+  min-width: 100%;
+  min-height: 100%;
+}
+
+/* ===== Empty state (dentro do canvas) ===== */
+.powermap-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #5f738c;
+  font-family: "72", "72full", Arial, sans-serif;
+}
+.powermap-empty__title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1d2d3e;
+  margin-bottom: 6px;
+}
+.powermap-empty__text {
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* ===== PersonCard ===== */
+.person-card {
+  width: 240px;
+  background: #fff;
+  border: 2px solid #0070f2;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-family: "72", "72full", Arial, sans-serif;
+  font-size: 12px;
+  position: absolute;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.person-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 112, 242, 0.3);
+}
+
+.person-card__header {
+  display: flex;
+  padding: 10px;
+  gap: 10px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.person-card__photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #cdd5e0;
+  flex-shrink: 0;
+}
+
+.person-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.person-card__name {
+  font-weight: bold;
+  font-size: 13px;
+  color: #1d2d3e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.person-card__role {
+  color: #5f738c;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.person-card__company {
+  color: #5f738c;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.person-card__contacts {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.person-card__contact-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #5f738c;
+  font-size: 11px;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.person-card__contact-row:last-child {
+  margin-bottom: 0;
+}
+.person-card__contact-icon {
+  font-weight: bold;
+  color: #0070f2;
+  flex-shrink: 0;
+}
+
+.person-card__attribute-bar {
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 6px;
+  background: #fafafa;
+  border-radius: 0 0 6px 6px;
+}
+
+.attr-btn {
+  width: 36px;
+  height: 28px;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  color: #5f738c;
+  padding: 0;
+}
+.attr-btn:hover {
+  background: #e8f0fe;
+}
+
+/* Cores por status */
+.attr-status-mentor {
+  color: #107e3e;
+  border-color: #107e3e;
+}
+.attr-status-friend {
+  color: #0a6ed1;
+  border-color: #0a6ed1;
+}
+.attr-status-neutral {
+  color: #5f738c;
+}
+.attr-status-opponent {
+  color: #e9730c;
+  border-color: #e9730c;
+}
+.attr-status-enemy {
+  color: #bb0000;
+  border-color: #bb0000;
+}
+
+/* Hover overlay (add/remove) */
+.person-card__actions {
+  display: none;
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 4px;
+  z-index: 5;
+  white-space: nowrap;
+}
+.person-card:hover .person-card__actions {
+  display: flex;
+}
+
+/* Quando o card está próximo do topo do canvas, mostrar ações abaixo */
+.person-card.actions-below .person-card__actions {
+  top: auto;
+  bottom: -34px;
+}
+
+.action-btn {
+  background: #0070f2;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  padding: 0;
+}
+.action-btn:hover {
+  filter: brightness(1.1);
+}
+.action-btn.remove {
+  background: #bb0000;
+}
+
+/* Indicador de nota no card */
+.person-card__note-indicator {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 13px;
+  cursor: default;
+  user-select: none;
+  line-height: 1;
+}
+
+/* ===== SVG linhas ===== */
+.powermap-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.powermap-svg path,
+.powermap-svg line {
+  stroke: #0070f2;
+  stroke-width: 1.5;
+  fill: none;
+}
