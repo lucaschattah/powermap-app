@@ -1,0 +1,351 @@
+{
+  "timestamp": "2026-11-06T20:31:05.624Z",
+  "summary": {
+    "passed": 73,
+    "failed": 0,
+    "total": 73
+  },
+  "results": [
+    {
+      "ok": true,
+      "label": "Dialog 'Novo Mapa' abre"
+    },
+    {
+      "ok": true,
+      "label": "Validação: toast erro campos obrigatórios"
+    },
+    {
+      "ok": true,
+      "label": "Cancelar fecha dialog sem criar mapa"
+    },
+    {
+      "ok": true,
+      "label": "Criar mapa navega para Map view"
+    },
+    {
+      "ok": true,
+      "label": "Map title correto: 'Projeto Omega — C-Level'"
+    },
+    {
+      "ok": true,
+      "label": "Empty state visível no mapa vazio"
+    },
+    {
+      "ok": true,
+      "label": "Dialog de pessoa abre via empty state"
+    },
+    {
+      "ok": true,
+      "label": "Dialog tem 7 campos de input"
+    },
+    {
+      "ok": true,
+      "label": "Dialog tem 4 SegmentedButtons (status/perfil/contato)"
+    },
+    {
+      "ok": true,
+      "label": "Validação: nome obrigatório"
+    },
+    {
+      "ok": true,
+      "label": "Dialog preenchido com todos os campos"
+    },
+    {
+      "ok": true,
+      "label": "OrgChart renderiza person-card após adicionar"
+    },
+    {
+      "ok": true,
+      "label": "Card mostra nome 'Ana Rodrigues'"
+    },
+    {
+      "ok": true,
+      "label": "Card mostra cargo 'CEO'"
+    },
+    {
+      "ok": true,
+      "label": "Card foto src='https://i.pravatar.cc/56?u=ceo...'"
+    },
+    {
+      "ok": true,
+      "label": "Attribute bar tem 3 botões"
+    },
+    {
+      "ok": true,
+      "label": "Status = mentor (classe CSS correta)"
+    },
+    {
+      "ok": true,
+      "label": "Toast 'Pessoa salva' apareceu"
+    },
+    {
+      "ok": true,
+      "label": "Status inicial = mentor"
+    },
+    {
+      "ok": true,
+      "label": "Status cicla → friend"
+    },
+    {
+      "ok": true,
+      "label": "Status cicla → neutral"
+    },
+    {
+      "ok": true,
+      "label": "Status cicla → opponent"
+    },
+    {
+      "ok": true,
+      "label": "Status cicla → enemy"
+    },
+    {
+      "ok": true,
+      "label": "Status cicla → mentor"
+    },
+    {
+      "ok": true,
+      "label": "Profile inicial = 'results'"
+    },
+    {
+      "ok": true,
+      "label": "Profile cicla → action"
+    },
+    {
+      "ok": true,
+      "label": "Profile cicla → facts"
+    },
+    {
+      "ok": true,
+      "label": "Profile cicla → emotions"
+    },
+    {
+      "ok": true,
+      "label": "Profile cicla → results"
+    },
+    {
+      "ok": true,
+      "label": "Contact inicial = 'optimal'"
+    },
+    {
+      "ok": true,
+      "label": "Contact cicla → to_improve"
+    },
+    {
+      "ok": true,
+      "label": "Contact cicla → some"
+    },
+    {
+      "ok": true,
+      "label": "Contact cicla → no_contact"
+    },
+    {
+      "ok": true,
+      "label": "Hover revela .person-card__actions"
+    },
+    {
+      "ok": true,
+      "label": "Botão add-child visível no hover"
+    },
+    {
+      "ok": true,
+      "label": "Botão add-parent visível no hover"
+    },
+    {
+      "ok": true,
+      "label": "Botão remove visível no hover"
+    },
+    {
+      "ok": true,
+      "label": "Dialog abre ao clicar add-child"
+    },
+    {
+      "ok": true,
+      "label": "Dialog título = 'Adicionar pessoa'"
+    },
+    {
+      "ok": true,
+      "label": "OrgChart tem 2 cards (hierarquia pai-filho)"
+    },
+    {
+      "ok": true,
+      "label": "SVG tem 1 linha(s) de conexão"
+    },
+    {
+      "ok": true,
+      "label": "OrgChart tem 3 cards (3-node tree)"
+    },
+    {
+      "ok": true,
+      "label": "SVG tem 2 linhas (2 filhos)"
+    },
+    {
+      "ok": true,
+      "label": "Hierarquia 3 níveis: 4 cards, 3 SVG paths"
+    },
+    {
+      "ok": true,
+      "label": "Sidebar abre com nome: 'Ana Rodrigues'"
+    },
+    {
+      "ok": true,
+      "label": "Escape fecha sidebar"
+    },
+    {
+      "ok": true,
+      "label": "Dialog de edição abre via sidebar: 'Editar pessoa'"
+    },
+    {
+      "ok": true,
+      "label": "Dialog pré-preenchido: nome='Ana Rodrigues'"
+    },
+    {
+      "ok": true,
+      "label": "Card atualiza cargo após edição"
+    },
+    {
+      "ok": true,
+      "label": "Dialog add-parent abre"
+    },
+    {
+      "ok": true,
+      "label": "add-parent criou novo nó (4→5 cards)"
+    },
+    {
+      "ok": true,
+      "label": "Roberto Figueiredo aparece no OrgChart"
+    },
+    {
+      "ok": true,
+      "label": "Dialog confirmação de remoção aparece"
+    },
+    {
+      "ok": true,
+      "label": "Cancelar não remove a pessoa"
+    },
+    {
+      "ok": true,
+      "label": "Remoção confirmada: 5→4 cards"
+    },
+    {
+      "ok": true,
+      "label": "Nome longo usa text-overflow: ellipsis"
+    },
+    {
+      "ok": true,
+      "label": "Foto inválida → fallback para placeholder SVG data-URI"
+    },
+    {
+      "ok": true,
+      "label": "Header button 'Adicionar pessoa' abre dialog"
+    },
+    {
+      "ok": true,
+      "label": "Header add criou raiz 'Pedro Costa'"
+    },
+    {
+      "ok": true,
+      "label": "Back button retorna para Home"
+    },
+    {
+      "ok": true,
+      "label": "Home lista 37 mapas (seed + criado)"
+    },
+    {
+      "ok": true,
+      "label": "Home thumbnails visíveis (37 cards)"
+    },
+    {
+      "ok": true,
+      "label": "Dialog confirmação excluir mapa aparece"
+    },
+    {
+      "ok": true,
+      "label": "Mapa excluído: 37→36 cards"
+    },
+    {
+      "ok": true,
+      "label": "Mapa Omega carregado com 6 card(s) existentes"
+    },
+    {
+      "ok": true,
+      "label": "Hierarquia profunda: 8 cards, 5 SVG connectors"
+    },
+    {
+      "ok": true,
+      "label": "Zoom controls visíveis no canvas"
+    },
+    {
+      "ok": true,
+      "label": "Card borda: rgb(16, 126, 62) rgb(217, 217, 217) rgb(217, 217, 217) (aceitável)"
+    },
+    {
+      "ok": true,
+      "label": "SVG stroke: rgb(0, 112, 242)"
+    },
+    {
+      "ok": true,
+      "label": "Attr bar background: rgb(250, 250, 250)"
+    },
+    {
+      "ok": true,
+      "label": "Card hover shadow: rgba(0, 30, 60, 0.06) 0px 1px 2px 0px, rgba(0, 30, 60, 0.08)"
+    },
+    {
+      "ok": true,
+      "label": "Stress: 39 mapas na home sem crash"
+    },
+    {
+      "ok": true,
+      "label": "Home tem 39 mapas — IllustratedMessage não esperado (skip)"
+    }
+  ],
+  "consoleLogs": [
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "pageErrors": [],
+  "failedRequests": []
+}
