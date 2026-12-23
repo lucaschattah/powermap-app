@@ -1,0 +1,48 @@
+// Prisma schema — PowerMap
+// SQLite para dev local; produção usa postgresql (VCAP_SERVICES no BTP)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model PowerMap {
+  id          String   @id @default(uuid())
+  name        String
+  companyName String
+  description String?
+  ownerId     String?              // placeholder — obrigatório após XSUAA ser configurado em Fase 2
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  people      Person[]
+}
+
+model Person {
+  id              String   @id @default(uuid())
+  mapId           String
+  map             PowerMap @relation(fields: [mapId], references: [id], onDelete: Cascade)
+  parentId        String?
+  parent          Person?  @relation("PersonTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children        Person[] @relation("PersonTree")
+  name            String
+  role            String
+  company         String
+  email           String?
+  phone           String?
+  linkedinUrl     String?
+  photoUrl        String?
+  status          String   @default("neutral")
+  profileType     String   @default("facts")
+  contactQuality  String   @default("no_contact")
+  contactQuality2 String?
+  x               Float    @default(0)
+  y               Float    @default(0)
+  sortOrder       Int      @default(0)
+  notes           String?              // notas livres por pessoa (adicionado em V0.4.1)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

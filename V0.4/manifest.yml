@@ -1,0 +1,13 @@
+applications:
+  - name: powermap
+    memory: 256M
+    instances: 1
+    buildpacks:
+      - nodejs_buildpack
+    command: node backend/src/index.js
+    path: .
+    env:
+      NODE_ENV: production
+      WEBAPP_DIST: ./webapp/dist
+    services:
+      - powermap-postgres

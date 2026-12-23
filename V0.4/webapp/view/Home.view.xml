@@ -1,0 +1,115 @@
+<mvc:View
+  controllerName="com.sap.powermap.controller.Home"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:core="sap.ui.core"
+>
+  <Page
+    id="homePage"
+    title="{i18n>homeTitle}"
+    busy="{mapList>/busy}"
+    busyIndicatorDelay="0"
+  >
+    <headerContent>
+      <Button
+        icon="sap-icon://add"
+        type="Emphasized"
+        text="{i18n>newMap}"
+        press=".onOpenNewMapDialog"
+      />
+      <Button
+        id="homeDarkModeBtn"
+        icon="sap-icon://light-mode"
+        type="Transparent"
+        tooltip="Alternar tema claro/escuro"
+        press=".onToggleDarkMode"
+      />
+    </headerContent>
+
+    <content>
+      <!-- Mensagem quando não há mapas -->
+      <IllustratedMessage
+        illustrationType="sapIllus-NoEntries"
+        title="{i18n>homeTitle}"
+        description="{i18n>noMaps}"
+        visible="{= ${mapList>/maps}.length === 0 &amp;&amp; !${mapList>/busy} }"
+      >
+        <additionalContent>
+          <Button
+            text="{i18n>newMap}"
+            type="Emphasized"
+            icon="sap-icon://add"
+            press=".onOpenNewMapDialog"
+          />
+        </additionalContent>
+      </IllustratedMessage>
+
+      <!-- Grid de mapas -->
+      <f:GridList
+        id="mapGrid"
+        items="{mapList>/maps}"
+        visible="{= ${mapList>/maps}.length > 0 }"
+      >
+        <f:customLayout>
+          <grid:GridBoxLayout
+            xmlns:grid="sap.ui.layout.cssgrid"
+            boxMinWidth="18rem"
+          />
+        </f:customLayout>
+
+        <f:GridListItem type="Inactive">
+          <f:Card class="pm-home-card">
+            <f:header>
+              <card:Header
+                xmlns:card="sap.f.cards"
+                title="{mapList>name}"
+                subtitle="{mapList>companyName}"
+              />
+            </f:header>
+            <f:content>
+              <VBox class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom">
+                <!-- Mini thumbnail: avatar cluster + status bar -->
+                <core:HTML
+                  content="{
+                    parts: ['mapList>topPeople', 'mapList>statusCounts'],
+                    formatter: '.formatMapThumbnail'
+                  }"
+                  sanitizeContent="false"
+                />
+                <ObjectStatus
+                  icon="sap-icon://group"
+                  text="{ path: 'mapList>peopleCount', formatter: '.formatPeople' }"
+                  class="sapUiTinyMarginBottom"
+                />
+                <Text
+                  text="{ path: 'mapList>updatedAt', formatter: '.formatDate' }"
+                  class="sapUiTinyMarginBottom"
+                />
+                <Text
+                  text="{mapList>description}"
+                  maxLines="2"
+                  class="pm-home-desc sapUiSmallMarginBottom"
+                />
+                <OverflowToolbar>
+                  <Button
+                    text="{i18n>deleteMap}"
+                    type="Transparent"
+                    icon="sap-icon://delete"
+                    press=".onDeleteMap"
+                  />
+                  <ToolbarSpacer />
+                  <Button
+                    text="{i18n>openMap}"
+                    type="Emphasized"
+                    press=".onPressMapCard"
+                  />
+                </OverflowToolbar>
+              </VBox>
+            </f:content>
+          </f:Card>
+        </f:GridListItem>
+      </f:GridList>
+    </content>
+  </Page>
+</mvc:View>

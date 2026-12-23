@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Env
+.env
+
+# UI5 build output
+webapp/dist/
+dist/
+
+# Prisma
+backend/prisma/*.db
+backend/prisma/migrations/dev.db*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# CF
+.cf/
