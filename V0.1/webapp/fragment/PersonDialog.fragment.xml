@@ -1,0 +1,87 @@
+<core:FragmentDefinition
+  xmlns:core="sap.ui.core"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+>
+  <Dialog
+    title="{i18n>addPerson}"
+    contentWidth="34rem"
+  >
+    <content>
+      <f:SimpleForm
+        layout="ResponsiveGridLayout"
+        editable="true"
+        labelSpanXL="4"
+        labelSpanL="4"
+        labelSpanM="4"
+        labelSpanS="12"
+      >
+        <f:content>
+          <Label text="{i18n>photoUrl}" />
+          <Input value="{dialogModel>/photoUrl}" placeholder="https://..." />
+
+          <Label text="{i18n>name}" required="true" />
+          <Input value="{dialogModel>/name}" />
+
+          <Label text="{i18n>role}" required="true" />
+          <Input value="{dialogModel>/role}" />
+
+          <Label text="{i18n>company}" />
+          <Input value="{dialogModel>/company}" />
+
+          <Label text="{i18n>email}" />
+          <Input value="{dialogModel>/email}" type="Email" />
+
+          <Label text="{i18n>phone}" />
+          <Input value="{dialogModel>/phone}" type="Tel" />
+
+          <Label text="{i18n>linkedin}" />
+          <Input
+            value="{dialogModel>/linkedinUrl}"
+            placeholder="https://linkedin.com/in/..."
+          />
+
+          <!-- STATUS -->
+          <Label text="{i18n>statusLabel}" />
+          <SegmentedButton selectedKey="{dialogModel>/status}">
+            <items>
+              <SegmentedButtonItem key="mentor" text="↑ {i18n>status_mentor}" />
+              <SegmentedButtonItem key="friend" text="↗ {i18n>status_friend}" />
+              <SegmentedButtonItem key="neutral" text="→ {i18n>status_neutral}" />
+              <SegmentedButtonItem key="opponent" text="↘ {i18n>status_opponent}" />
+              <SegmentedButtonItem key="enemy" text="↓ {i18n>status_enemy}" />
+            </items>
+          </SegmentedButton>
+
+          <!-- PERFIL -->
+          <Label text="{i18n>profileLabel}" />
+          <SegmentedButton selectedKey="{dialogModel>/profileType}">
+            <items>
+              <SegmentedButtonItem key="facts" text="+ {i18n>profile_facts}" />
+              <SegmentedButtonItem key="emotions" text="@ {i18n>profile_emotions}" />
+              <SegmentedButtonItem key="results" text="= {i18n>profile_results}" />
+              <SegmentedButtonItem key="action" text="! {i18n>profile_action}" />
+            </items>
+          </SegmentedButton>
+
+          <!-- CONTATO -->
+          <Label text="{i18n>contactLabel}" />
+          <SegmentedButton selectedKey="{dialogModel>/contactQuality}">
+            <items>
+              <SegmentedButtonItem key="optimal" text="✕ {i18n>contact_optimal}" />
+              <SegmentedButtonItem key="to_improve" text="% {i18n>contact_to_improve}" />
+              <SegmentedButtonItem key="some" text="# {i18n>contact_some}" />
+              <SegmentedButtonItem key="no_contact" text="0 {i18n>contact_no_contact}" />
+            </items>
+          </SegmentedButton>
+        </f:content>
+      </f:SimpleForm>
+    </content>
+    <beginButton>
+      <Button text="{i18n>save}" type="Emphasized" press=".onSavePerson" />
+    </beginButton>
+    <endButton>
+      <Button text="{i18n>cancel}" press=".onClosePersonDialog" />
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

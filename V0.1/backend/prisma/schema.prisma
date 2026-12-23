@@ -1,0 +1,65 @@
+// Prisma schema — PowerMap
+// Fonte da verdade: CLAUDE.md (não alterar sem atualizar o doc)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model PowerMap {
+  id          String   @id @default(uuid())
+  name        String
+  companyName String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  people      Person[]
+}
+
+model Person {
+  id             String         @id @default(uuid())
+  mapId          String
+  map            PowerMap       @relation(fields: [mapId], references: [id], onDelete: Cascade)
+  parentId       String?
+  parent         Person?        @relation("PersonTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children       Person[]       @relation("PersonTree")
+  name           String
+  role           String
+  company        String
+  email          String?
+  phone          String?
+  linkedinUrl    String?
+  photoUrl       String?
+  status         Status         @default(neutral)
+  profileType    ProfileType    @default(facts)
+  contactQuality ContactQuality @default(no_contact)
+  sortOrder      Int            @default(0)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+enum Status {
+  mentor
+  friend
+  neutral
+  opponent
+  enemy
+}
+
+enum ProfileType {
+  facts
+  emotions
+  results
+  action
+}
+
+enum ContactQuality {
+  optimal
+  to_improve
+  some
+  no_contact
+}

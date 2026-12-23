@@ -1,0 +1,40 @@
+<mvc:View
+  controllerName="com.sap.powermap.controller.Map"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+>
+  <Page
+    id="mapPage"
+    title="{mapModel>/name}"
+    showNavButton="true"
+    navButtonPress=".onNavBackHome"
+    busy="{mapModel>/busy}"
+    busyIndicatorDelay="0"
+  >
+    <headerContent>
+      <Button
+        icon="sap-icon://add"
+        text="{i18n>addPerson}"
+        type="Emphasized"
+        press=".onAddChild"
+      />
+      <Button
+        icon="sap-icon://action"
+        text="{i18n>exportMap}"
+        type="Transparent"
+        enabled="false"
+        tooltip="Fase 2"
+      />
+    </headerContent>
+
+    <content>
+      <core:HTML
+        id="orgChartContainer"
+        content="&lt;div id='powermap-canvas' class='powermap-canvas'&gt;&lt;/div&gt;"
+        preferDOM="true"
+        sanitizeContent="false"
+      />
+    </content>
+  </Page>
+</mvc:View>

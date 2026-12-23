@@ -1,0 +1,25 @@
+# Dependencies (V0.4/V0.5 node_modules are junctions to V0.3)
+node_modules/
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# Local databases (contain real contact data)
+*.db
+*.db-journal
+*.sqlite
+
+# Build output
+dist/
+
+# Logs, recordings, OS/editor noise
+*.log
+*.webm
+_qa/videos/
+.cf/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
