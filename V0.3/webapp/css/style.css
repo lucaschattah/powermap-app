@@ -1,0 +1,792 @@
+/* PowerMap V0.3 — Design System
+   Tokens derivados do Fiori Horizon; nunca usar hex hardcoded fora deste bloco.
+   ================================================================= */
+
+/* ===== TOKENS ===================================================== */
+:root {
+  /* Status — mapeados para tokens semânticos Horizon */
+  --pm-status-mentor:   var(--sapPositiveColor,   #107e3e);
+  --pm-status-friend:   var(--sapInformativeColor, #0070f2);
+  --pm-status-neutral:  var(--sapNeutralColor,     #5f738c);
+  --pm-status-opponent: var(--sapCriticalColor,    #e9730c);
+  --pm-status-enemy:    var(--sapNegativeColor,    #bb0000);
+
+  /* Espaçamento (grid 4 px) */
+  --pm-space-1: 4px;
+  --pm-space-2: 8px;
+  --pm-space-3: 12px;
+  --pm-space-4: 16px;
+  --pm-space-5: 20px;
+  --pm-space-6: 24px;
+
+  /* Raios */
+  --pm-radius-sm:   4px;
+  --pm-radius-md:   8px;
+  --pm-radius-lg:  12px;
+  --pm-radius-full: 9999px;
+
+  /* Sombras — neutras, sem tint de cor (Horizon spec) */
+  --pm-shadow-card:
+    0 1px 2px rgba(0, 30, 60, 0.06),
+    0 3px 10px rgba(0, 30, 60, 0.08);
+  --pm-shadow-card-hover:
+    0 4px 16px rgba(0, 30, 60, 0.18),
+    0 1px 4px  rgba(0, 30, 60, 0.10);
+  --pm-shadow-card-drag:
+    0 12px 40px rgba(0, 30, 60, 0.22),
+    0 2px  8px  rgba(0, 30, 60, 0.14);
+  --pm-shadow-sidebar: -4px 0 16px rgba(0, 30, 60, 0.10);
+
+  /* Durações — 150–250 ms (doc range) */
+  --pm-dur-micro: 150ms;
+  --pm-dur-ui:    240ms;
+  /* nota: --pm-dur-js-relayout (480ms) usado só em JS, nunca em transition/animation CSS */
+
+  /* Easings — SAP Horizon motion spec */
+  --pm-ease-enter:   cubic-bezier(0.00, 0.00, 0.20, 1); /* entradas/scale-up */
+  --pm-ease-out:     cubic-bezier(0.25, 0.00, 0.30, 1);
+  --pm-ease-in-out:  cubic-bezier(0.40, 0.00, 0.20, 1); /* movimento padrão Horizon */
+}
+
+/* Dark mode — sombras mais escuras */
+.sapUiTheme-sap_horizon_dark {
+  --pm-shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.30),
+    0 3px 10px rgba(0, 0, 0, 0.25);
+  --pm-shadow-card-hover:
+    0 4px 16px rgba(0, 0, 0, 0.40),
+    0 1px 4px  rgba(0, 0, 0, 0.30);
+  --pm-shadow-sidebar: -4px 0 16px rgba(0, 0, 0, 0.30);
+}
+
+/* ===== CANVAS ===================================================== */
+.powermap-canvas {
+  width: 100%;
+  height: calc(100vh - 140px);
+  overflow: hidden;
+  position: relative;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Dot grid sutil que acompanha o tema */
+  background-color: var(--sapBaseColor, #f5f6f7);
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(0, 40, 80, 0.09) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+.powermap-canvas.is-panning { cursor: grabbing; }
+
+.sapUiTheme-sap_horizon_dark .powermap-canvas {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 0
+  );
+}
+
+.powermap-scroll {
+  position: relative;
+  will-change: transform;
+}
+
+/* ===== EMPTY STATE ================================================ */
+.powermap-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--sapContent_LabelColor, #5f738c);
+  font-family: "72", "72full", Arial, sans-serif;
+}
+.powermap-empty__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--sapTextColor, #1d2d3e);
+  margin-bottom: var(--pm-space-2);
+}
+.powermap-empty__text {
+  font-size: 13px;
+  margin-bottom: var(--pm-space-4);
+}
+
+/* ===== PERSON CARD ================================================ */
+.person-card {
+  width: 240px;
+  background: var(--sapTile_Background, #fff);
+  /* Borda geral discreta + acento superior de 4px carrega o STATUS */
+  border: 1px solid var(--sapGroup_ContentBorderColor, #d9d9d9);
+  border-top: 4px solid var(--pm-status-neutral);
+  border-radius: var(--pm-radius-md);
+  box-shadow: var(--pm-shadow-card);
+  font-family: "72", "72full", Arial, sans-serif;
+  font-size: 12px;
+  position: absolute;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    box-shadow var(--pm-dur-micro) var(--pm-ease-out),
+    transform   var(--pm-dur-micro) var(--pm-ease-out);
+}
+.person-card:hover {
+  box-shadow: var(--pm-shadow-card-hover);
+  transform: translateY(-2px);
+}
+.person-card:focus-visible {
+  outline: 2px solid var(--sapContent_FocusColor, #0070f2);
+  outline-offset: 2px;
+}
+
+/* Variantes de status — cor do acento superior */
+.person-card.status-mentor   { border-top-color: var(--pm-status-mentor);   }
+.person-card.status-friend   { border-top-color: var(--pm-status-friend);   }
+.person-card.status-neutral  { border-top-color: var(--pm-status-neutral);  }
+.person-card.status-opponent { border-top-color: var(--pm-status-opponent); }
+.person-card.status-enemy    { border-top-color: var(--pm-status-enemy);    }
+
+/* Anel de status para relações extremas — sem glow */
+.person-card.status-mentor {
+  box-shadow: var(--pm-shadow-card), 0 0 0 2px rgba(16, 126, 62, 0.30);
+}
+.person-card.status-enemy {
+  box-shadow: var(--pm-shadow-card), 0 0 0 2px rgba(187, 0, 0, 0.30);
+}
+
+/* ===== CARD HEADER ================================================ */
+.person-card__header {
+  display: flex;
+  padding: var(--pm-space-2) var(--pm-space-3);
+  gap: var(--pm-space-2);
+  border-bottom: 1px solid var(--sapGroup_ContentBorderColor, #e0e0e0);
+}
+
+/* ===== AVATAR — foto ou iniciais ================================== */
+.person-card__photo,
+.person-card__initials {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--pm-radius-full);
+  flex-shrink: 0;
+}
+
+/* Foto com anel na cor do status */
+.person-card__photo {
+  object-fit: cover;
+  background: var(--sapNeutralBackground, #cdd5e0);
+  border: 2px solid var(--pm-status-neutral);
+  transition: border-color var(--pm-dur-micro) var(--pm-ease-out);
+}
+.person-card.status-mentor   .person-card__photo { border-color: var(--pm-status-mentor);   }
+.person-card.status-friend   .person-card__photo { border-color: var(--pm-status-friend);   }
+.person-card.status-neutral  .person-card__photo { border-color: var(--pm-status-neutral);  }
+.person-card.status-opponent .person-card__photo { border-color: var(--pm-status-opponent); }
+.person-card.status-enemy    .person-card__photo { border-color: var(--pm-status-enemy);    }
+
+/* Iniciais — fallback com cor derivada do nome */
+.person-card__initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--sapContent_ContrastTextColor, #fff);
+  letter-spacing: -0.5px;
+  user-select: none;
+  border: 2px solid transparent; /* ring vem via inline style (cor dinâmica) */
+}
+
+/* ===== CARD INFO ================================================== */
+.person-card__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.person-card__name {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--sapTextColor, #1d2d3e);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+.person-card__role {
+  color: var(--sapContent_LabelColor, #5f738c);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+.person-card__company {
+  color: var(--sapContent_NonInteractiveIconColor, #8c9bab);
+  font-size: 11px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+/* ===== CONTACTS =================================================== */
+.person-card__contacts {
+  padding: var(--pm-space-2) var(--pm-space-3);
+  border-bottom: 1px solid var(--sapGroup_ContentBorderColor, #e0e0e0);
+}
+
+.person-card__contact-row {
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-1);
+  color: var(--sapContent_LabelColor, #5f738c);
+  font-size: 11px;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.person-card__contact-row:last-child { margin-bottom: 0; }
+
+.person-card__contact-icon {
+  color: var(--sapContent_IconColor, #0070f2);
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 1;
+  font-family: SAP-icons;
+  speak: none;
+}
+
+/* ===== NOTE INDICATOR ============================================= */
+.person-card__note-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 12px;
+  color: var(--sapContent_LabelColor, #5f738c);
+  cursor: default;
+  user-select: none;
+  line-height: 1;
+  font-family: SAP-icons;
+  speak: none;
+  opacity: 0.7;
+  transition: opacity var(--pm-dur-micro) var(--pm-ease-out);
+}
+.person-card:hover .person-card__note-indicator { opacity: 1; }
+
+/* ===== ATTRIBUTE BAR — chips ====================================== */
+.person-card__attribute-bar {
+  display: flex;
+  justify-content: stretch;
+  gap: 4px;
+  padding: var(--pm-space-2) var(--pm-space-3);
+  background: var(--sapGroup_ContentBackground, #fafafa);
+  border-radius: 0 0 calc(var(--pm-radius-md) - 1px) calc(var(--pm-radius-md) - 1px);
+}
+
+/* Chip base */
+.attr-btn {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  border: 1px solid var(--sapGroup_ContentBorderColor, #d1d1d1);
+  border-radius: var(--pm-radius-sm);
+  background: var(--sapTile_Background, #fff);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition:
+    background var(--pm-dur-micro) var(--pm-ease-out),
+    border-color var(--pm-dur-micro) var(--pm-ease-out),
+    transform var(--pm-dur-micro) var(--pm-ease-enter);
+  padding: 0 var(--pm-space-1);
+  overflow: hidden;
+}
+.attr-btn:hover {
+  background: var(--sapButton_Hover_Background, #e8f0fe);
+  transform: scale(1.04);
+}
+.attr-btn:active { transform: scale(0.97); }
+.attr-btn:focus-visible {
+  outline: 2px solid var(--sapContent_FocusColor, #0070f2);
+  outline-offset: 1px;
+}
+
+/* Ícone no chip */
+.attr-btn .pm-icon {
+  font-size: 13px;
+  line-height: 1;
+  flex-shrink: 0;
+  speak: none;
+}
+
+/* Label do chip */
+.attr-btn__label {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1;
+  color: inherit;
+}
+
+/* Status chip — cor derivada do valor */
+.attr-status-mentor   { color: var(--pm-status-mentor);   border-color: var(--pm-status-mentor);   }
+.attr-status-friend   { color: var(--pm-status-friend);   border-color: var(--pm-status-friend);   }
+.attr-status-neutral  { color: var(--pm-status-neutral);  }
+.attr-status-opponent { color: var(--pm-status-opponent); border-color: var(--pm-status-opponent); }
+.attr-status-enemy    { color: var(--pm-status-enemy);    border-color: var(--pm-status-enemy);    }
+
+/* Status chip — mais largo e com tint de fundo */
+.attr-status { flex: 1.6; }
+.attr-status .attr-btn__label { font-size: 11px; }
+.attr-status-mentor   { background: color-mix(in srgb, var(--pm-status-mentor)   10%, transparent); }
+.attr-status-friend   { background: color-mix(in srgb, var(--pm-status-friend)   10%, transparent); }
+.attr-status-opponent { background: color-mix(in srgb, var(--pm-status-opponent) 10%, transparent); }
+.attr-status-enemy    { background: color-mix(in srgb, var(--pm-status-enemy)    10%, transparent); }
+
+/* Profile e contact — cor neutra base */
+.attr-profile,
+.attr-contact {
+  color: var(--sapContent_LabelColor, #5f738c);
+}
+.attr-profile:hover,
+.attr-contact:hover {
+  color: var(--sapTextColor, #1d2d3e);
+}
+
+/* ===== HOVER ACTIONS (add / remove) =============================== */
+.person-card__actions {
+  display: none;
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 4px;
+  z-index: 5;
+  white-space: nowrap;
+}
+.person-card:hover .person-card__actions { display: flex; }
+
+.person-card.actions-below .person-card__actions {
+  top: auto;
+  bottom: -36px;
+}
+
+.action-btn {
+  background: var(--sapBrandColor, #0070f2);
+  color: var(--sapContent_ContrastTextColor, #fff);
+  border: none;
+  border-radius: var(--pm-radius-full);
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: SAP-icons;
+  speak: none;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--pm-shadow-card);
+  padding: 0;
+  transition:
+    filter var(--pm-dur-micro) var(--pm-ease-out),
+    transform var(--pm-dur-micro) var(--pm-ease-enter);
+}
+.action-btn:hover  { filter: brightness(1.12); transform: scale(1.12); }
+.action-btn:active { transform: scale(0.92); }
+.action-btn.remove { background: var(--sapNegativeColor, #bb0000); }
+
+/* ===== LEVEL BADGE ================================================ */
+.person-card__level {
+  position: absolute;
+  bottom: 36px; /* acima da attr bar */
+  left: -1px;
+  background: var(--sapNeutralBackground, #cdd5e0);
+  color: var(--sapContent_LabelColor, #5f738c);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 1px 5px;
+  border-radius: 0 var(--pm-radius-sm) var(--pm-radius-sm) 0;
+  text-transform: uppercase;
+  line-height: 1.6;
+  pointer-events: none;
+}
+
+/* ===== SVG canvas ================================================= */
+.powermap-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* ===== ENTRY ANIMATION — cards stagger in by depth ================ */
+@keyframes pmCardEnter {
+  from { opacity: 0; transform: scale(0.92) translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.pm-entering {
+  animation: pmCardEnter var(--pm-dur-ui) var(--pm-ease-enter) both;
+}
+
+/* ===== ACCESSIBILITY: reduced motion =============================== */
+@media (prefers-reduced-motion: reduce) {
+  .pm-entering { animation: none; opacity: 1; }
+  .pm-edge     { animation: none; stroke-dashoffset: 0; }
+  .pm-sidebar  { transition: none; }
+}
+
+/* ===== SVG EDGES (semantic — color derived from parent status) ===== */
+@keyframes pmEdgeDraw {
+  from { stroke-dashoffset: 2000; }
+  to   { stroke-dashoffset: 0; }
+}
+.pm-edge {
+  fill: none;
+  opacity: 0.4;
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: pmEdgeDraw var(--pm-dur-ui) 80ms var(--pm-ease-out) both;
+  transition:
+    opacity var(--pm-dur-micro) var(--pm-ease-out),
+    stroke-width var(--pm-dur-micro) var(--pm-ease-out);
+}
+.pm-edge-mentor   { stroke: var(--pm-status-mentor);   }
+.pm-edge-friend   { stroke: var(--pm-status-friend);   }
+.pm-edge-neutral  { stroke: var(--sapBrandColor, #0070f2); }
+.pm-edge-opponent { stroke: var(--pm-status-opponent); }
+.pm-edge-enemy    { stroke: var(--pm-status-enemy);    }
+
+/* Hover chain: dim all → highlight active */
+.powermap-scroll[data-hover] .pm-edge                  { opacity: 0.07; }
+.powermap-scroll[data-hover] .pm-edge.pm-edge-active   { opacity: 0.88; stroke-width: 2.5px; }
+
+/* ===== PM ICON (SAP icon inline) ================================== */
+.pm-icon {
+  speak: none;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ===== ZOOM CONTROLS ============================================== */
+.pm-zoom-controls {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--sapTile_Background, #fff);
+  border: 1px solid var(--sapGroup_ContentBorderColor, #d9d9d9);
+  border-radius: var(--pm-radius-md);
+  padding: 6px;
+  box-shadow: var(--pm-shadow-card);
+}
+.pm-zoom-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sapContent_IconColor, #0070f2);
+  border-radius: var(--pm-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--pm-dur-micro) var(--pm-ease-out);
+}
+.pm-zoom-btn:hover { background: var(--sapButton_Hover_Background, #e8f0fe); }
+.pm-zoom-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--sapContent_LabelColor, #5f738c);
+  font-family: "72", Arial, sans-serif;
+  letter-spacing: 0.4px;
+  min-width: 28px;
+  text-align: center;
+}
+
+/* ===== HOME GRID CARDS — uniform height ============================= */
+
+/*
+ * Seletor real do SAPUI5 GridBoxLayout (não sapFGridListInner).
+ * Inline style do framework: repeat(auto-fit, minmax(18rem, 1fr)) — estica cards.
+ * Override com auto-fill + max fixo: cards ficam ≤22rem, left-aligned com poucos itens.
+ */
+.sapUiLayoutCSSGridBoxLayoutContainer {
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 22rem)) !important;
+  align-items: stretch !important;
+  gap: 1.25rem !important;
+  padding: 1.25rem !important;
+}
+.sapUiLayoutCSSGridItem { align-self: stretch !important; }
+
+/* Legacy selectors mantidos por segurança (versões antigas do SAPUI5) */
+.sapFGridListInner { align-items: stretch !important; gap: 1.25rem !important; }
+.sapFGridListItem  { align-self: stretch !important; }
+
+/* Card fills the cell — but NO display:flex override on card internals */
+.pm-home-card { height: 100%; }
+
+/* Description: always reserves 2-line height even when empty */
+.pm-home-desc {
+  min-height: 2.6em;
+  overflow: hidden;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: var(--sapContent_LabelColor, #5f738c);
+  font-size: 12px;
+}
+
+/* ===== HOME CARD THUMBNAIL ======================================== */
+.pm-home-thumb {
+  position: relative;
+  padding: var(--pm-space-2) 0 var(--pm-space-3);
+}
+
+.pm-home-av-cluster {
+  position: relative;
+  height: 40px;
+  width: 144px;
+  margin-bottom: var(--pm-space-2);
+}
+
+.pm-home-av {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--pm-radius-full);
+  border: 2.5px solid var(--sapTile_Background, #fff);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: "72", Arial, sans-serif;
+  color: var(--sapContent_ContrastTextColor, #fff);
+  overflow: hidden;
+  object-fit: cover;
+  box-shadow: var(--pm-shadow-card);
+  user-select: none;
+  top: 0;
+}
+
+.pm-home-av--empty {
+  background: var(--sapField_Background, #f5f6f7);
+  border: 2px dashed var(--sapNeutralBorderColor, #c5cdd6);
+  color: var(--sapContent_LabelColor, #8fa3b1);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.pm-home-bar {
+  display: flex;
+  height: 4px;
+  border-radius: var(--pm-radius-full);
+  overflow: hidden;
+  background: var(--sapGroup_ContentBorderColor, #e0e0e0);
+}
+.pm-home-bar-seg                { height: 100%; transition: none; }
+.pm-home-bar-seg--empty         { background: var(--sapNeutralBorderColor, #e0e0e0); opacity: 0.5; }
+.pm-home-bar-seg--mentor        { background: var(--pm-status-mentor);   }
+.pm-home-bar-seg--friend        { background: var(--pm-status-friend);   }
+.pm-home-bar-seg--neutral       { background: var(--pm-status-neutral);  }
+.pm-home-bar-seg--opponent      { background: var(--pm-status-opponent); }
+.pm-home-bar-seg--enemy         { background: var(--pm-status-enemy);    }
+
+/* ===== DETAILS SIDEBAR ============================================== */
+.pm-sidebar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 100%;
+  background: var(--sapTile_Background, #fff);
+  border-left: 1px solid var(--sapGroup_ContentBorderColor, #d9d9d9);
+  box-shadow: var(--pm-shadow-sidebar);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--pm-dur-ui) var(--pm-ease-in-out);
+  z-index: 20;
+  overflow: hidden;
+}
+.pm-sidebar.is-open { transform: translateX(0); }
+
+.pm-sidebar__header {
+  display: flex;
+  align-items: center;
+  padding: 12px 12px 12px 16px;
+  border-bottom: 1px solid var(--sapGroup_ContentBorderColor, #d9d9d9);
+  gap: 8px;
+}
+.pm-sidebar__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--pm-radius-full);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.pm-sidebar__avatar-initials {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--pm-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sapContent_ContrastTextColor, #fff);
+  font-family: "72", Arial, sans-serif;
+  flex-shrink: 0;
+}
+.pm-sidebar__name-block { flex: 1; min-width: 0; }
+.pm-sidebar__name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sapTextColor, #1d2d3e);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-sidebar__role {
+  font-size: 12px;
+  color: var(--sapContent_LabelColor, #5f738c);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-sidebar__close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--sapContent_LabelColor, #5f738c);
+  font-size: 14px;
+  font-weight: 700;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--pm-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pm-sidebar__close:hover { background: var(--sapButton_Hover_Background, #e8f0fe); }
+
+.pm-sidebar__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--pm-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pm-space-3);
+}
+.pm-sidebar__chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.pm-sidebar__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--pm-radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  font-family: "72", Arial, sans-serif;
+  border: 1px solid currentColor;
+}
+.pm-sidebar__section-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sapContent_LabelColor, #5f738c);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: var(--pm-space-1);
+}
+.pm-sidebar__contact-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sapTextColor, #1d2d3e);
+  padding: 4px 0;
+}
+.pm-sidebar__contact-icon {
+  color: var(--sapContent_LabelColor, #5f738c);
+  font-size: 14px;
+  width: 16px;
+  flex-shrink: 0;
+}
+.pm-sidebar__notes {
+  font-size: 12px;
+  color: var(--sapTextColor, #1d2d3e);
+  background: var(--sapGroup_ContentBackground, #f5f6f7);
+  border-radius: var(--pm-radius-sm);
+  padding: 8px;
+  line-height: 1.5;
+}
+.pm-sidebar__footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--sapGroup_ContentBorderColor, #d9d9d9);
+}
+.pm-sidebar__edit-btn {
+  width: 100%;
+  background: var(--sapButton_Emphasized_Background, #0070f2);
+  color: var(--sapButton_Emphasized_TextColor, #fff);
+  border: none;
+  border-radius: var(--pm-radius-sm);
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: "72", Arial, sans-serif;
+  cursor: pointer;
+  transition: background var(--pm-dur-micro) var(--pm-ease-out);
+}
+.pm-sidebar__edit-btn:hover { background: var(--sapButton_Emphasized_Hover_Background, #0057cc); }
+
+/* ===== FOCUS RINGS (keyboard nav) ================================== */
+.pm-zoom-btn:focus-visible,
+.pm-sidebar__close:focus-visible,
+.pm-sidebar__edit-btn:focus-visible,
+.action-btn:focus-visible {
+  outline: 2px solid var(--sapContent_FocusColor, #0070f2);
+  outline-offset: 2px;
+}
+
+/* ===== ACTIVE STATES ============================================== */
+.pm-zoom-btn:active         { background: var(--sapButton_Active_Background, #d1e5f8); transform: scale(0.94); }
+.pm-sidebar__close:active   { background: var(--sapButton_Active_Background, #d1e5f8); }
+.pm-sidebar__edit-btn:active { background: var(--sapButton_Emphasized_Active_Background, #004a9f); }
+
+/* ===== DISABLED STATES ============================================ */
+.pm-zoom-btn:disabled,
+.attr-btn:disabled,
+.pm-sidebar__edit-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ===== KEYBOARD: show actions when card or child has focus ========= */
+.person-card:focus-within .person-card__actions { display: flex; }
