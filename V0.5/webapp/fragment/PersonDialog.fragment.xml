@@ -1,0 +1,183 @@
+<core:FragmentDefinition
+  xmlns:core="sap.ui.core"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:unified="sap.ui.unified"
+  xmlns:layout="sap.ui.layout"
+>
+  <Dialog
+    title="{i18n>addPerson}"
+    contentWidth="64rem"
+    resizable="true"
+    draggable="true"
+  >
+    <content>
+      <!-- Layout 2 colunas: Esquerda (Identidade+Contato) | Direita (Relacionamento) -->
+      <layout:Grid defaultSpan="XL6 L6 M12 S12" hSpacing="0">
+        <layout:content>
+
+          <!-- ===== COLUNA ESQUERDA ===== -->
+          <VBox class="pm-dialog-col pm-dialog-col--left">
+
+            <Title text="Identidade" level="H6" class="pm-dialog-section-title" />
+
+            <!-- Nome -->
+            <Label text="{i18n>name}" required="true" />
+            <Input value="{dialogModel>/name}" />
+
+            <!-- Cargo -->
+            <Label text="{i18n>role}" required="true" />
+            <Input value="{dialogModel>/role}" />
+
+            <!-- Foto: toggle URL / Upload -->
+            <Label text="{i18n>photoLabel}" />
+            <VBox>
+              <SegmentedButton
+                id="photoModeBtn"
+                selectedKey="url"
+                selectionChange=".onPhotoModeChange"
+                width="100%"
+              >
+                <items>
+                  <SegmentedButtonItem key="url" text="URL" />
+                  <SegmentedButtonItem key="upload" text="Upload" />
+                </items>
+              </SegmentedButton>
+              <Input
+                id="photoUrlInput"
+                value="{dialogModel>/photoUrl}"
+                placeholder="https://..."
+                visible="true"
+              />
+              <unified:FileUploader
+                id="photoFileUploader"
+                fileType="jpg,jpeg,png,gif,webp"
+                typeMissmatch=".onPhotoTypeError"
+                change=".onPhotoFileChange"
+                buttonText="{i18n>choosePhoto}"
+                width="100%"
+                visible="false"
+                uploadEnabled="false"
+                sendXHR="false"
+              />
+            </VBox>
+
+            <Title text="Contato" level="H6" class="pm-dialog-section-title" />
+
+            <Label text="{i18n>email}" />
+            <Input value="{dialogModel>/email}" type="Email" />
+
+            <Label text="{i18n>phone}" />
+            <Input value="{dialogModel>/phone}" type="Tel" />
+
+            <Label text="{i18n>linkedin}" />
+            <Input
+              value="{dialogModel>/linkedinUrl}"
+              placeholder="https://linkedin.com/in/..."
+            />
+
+          </VBox>
+
+          <!-- ===== COLUNA DIREITA ===== -->
+          <VBox class="pm-dialog-col pm-dialog-col--right">
+
+            <Title text="Relacionamento" level="H6" class="pm-dialog-section-title" />
+
+            <!-- STATUS -->
+            <Label text="{i18n>statusLabel}" />
+            <SegmentedButton selectedKey="{dialogModel>/status}">
+              <items>
+                <SegmentedButtonItem key="mentor"   text="{i18n>status_mentor}"   />
+                <SegmentedButtonItem key="friend"   text="{i18n>status_friend}"   />
+                <SegmentedButtonItem key="neutral"  text="{i18n>status_neutral}"  />
+                <SegmentedButtonItem key="opponent" text="{i18n>status_opponent}" />
+                <SegmentedButtonItem key="enemy"    text="{i18n>status_enemy}"    />
+              </items>
+            </SegmentedButton>
+
+            <!-- PERFIL -->
+            <Label text="{i18n>profileLabel}" />
+            <SegmentedButton selectedKey="{dialogModel>/profileType}">
+              <items>
+                <SegmentedButtonItem key="facts"    text="{i18n>profile_facts}"    />
+                <SegmentedButtonItem key="emotions" text="{i18n>profile_emotions}" />
+                <SegmentedButtonItem key="results"  text="{i18n>profile_results}"  />
+                <SegmentedButtonItem key="action"   text="{i18n>profile_action}"   />
+              </items>
+            </SegmentedButton>
+
+            <!-- CONTATO 1 -->
+            <Label text="{i18n>contactLabel}" />
+            <SegmentedButton selectedKey="{dialogModel>/contactQuality}">
+              <items>
+                <SegmentedButtonItem key="optimal"    text="{i18n>contact_optimal}"    />
+                <SegmentedButtonItem key="to_improve" text="{i18n>contact_to_improve}" />
+                <SegmentedButtonItem key="some"       text="{i18n>contact_some}"       />
+                <SegmentedButtonItem key="no_contact" text="{i18n>contact_no_contact}" />
+              </items>
+            </SegmentedButton>
+
+            <!-- CONTATO 2 — ToggleButtons + botão X para limpar -->
+            <Label text="{i18n>contactLabel2}" />
+            <HBox alignItems="Center" class="pm-contact2-row">
+              <ToggleButton
+                id="c2Optimal"
+                text="{i18n>contact_optimal}"
+                pressed="{= ${dialogModel>/contactQuality2} === 'optimal' }"
+                press=".onContact2Toggle"
+                class="pm-c2-btn"
+              />
+              <ToggleButton
+                id="c2ToImprove"
+                text="{i18n>contact_to_improve}"
+                pressed="{= ${dialogModel>/contactQuality2} === 'to_improve' }"
+                press=".onContact2Toggle"
+                class="pm-c2-btn"
+              />
+              <ToggleButton
+                id="c2Some"
+                text="{i18n>contact_some}"
+                pressed="{= ${dialogModel>/contactQuality2} === 'some' }"
+                press=".onContact2Toggle"
+                class="pm-c2-btn"
+              />
+              <ToggleButton
+                id="c2NoContact"
+                text="{i18n>contact_no_contact}"
+                pressed="{= ${dialogModel>/contactQuality2} === 'no_contact' }"
+                press=".onContact2Toggle"
+                class="pm-c2-btn"
+              />
+              <Button
+                icon="sap-icon://decline"
+                type="Transparent"
+                press=".onClearContact2"
+                tooltip="Limpar"
+                class="pm-c2-clear"
+                visible="{= !!${dialogModel>/contactQuality2} }"
+              />
+            </HBox>
+
+            <!-- NOTAS -->
+            <Title text="Notas" level="H6" class="pm-dialog-section-title" />
+            <TextArea
+              value="{dialogModel>/notes}"
+              rows="3"
+              growing="true"
+              placeholder="Observações, estratégia, contexto..."
+              width="100%"
+            />
+
+          </VBox>
+
+        </layout:content>
+      </layout:Grid>
+    </content>
+    <beginButton>
+      <Button text="{i18n>save}" type="Emphasized" press=".onSavePerson" />
+    </beginButton>
+    <endButton>
+      <Button text="{i18n>cancel}" press=".onClosePersonDialog" />
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>
