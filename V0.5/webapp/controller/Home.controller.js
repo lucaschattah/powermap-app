@@ -663,7 +663,7 @@ sap.ui.define(
                 '<span class="pm-hiw-step__num">2</span>' +
                 '<div class="pm-hiw-step__body">' +
                   '<span class="pm-hiw-step__title">Adicione os Stakeholders</span>' +
-                  '<span class="pm-hiw-step__desc">Use o botão "+" no mapa para adicionar manualmente, ou importe um organograma completo gerado pela skill da Joule.</span>' +
+                  '<span class="pm-hiw-step__desc">Use o botão "+" no mapa para adicionar manualmente, ou importe um organograma completo gerado pela skill de IA.</span>' +
                 '</div>' +
               '</div>' +
               '<div class="pm-hiw-sep" aria-hidden="true">›</div>' +
@@ -676,7 +676,7 @@ sap.ui.define(
               '</div>' +
             '</div>' +
             '<div class="pm-hiw-skill-tip">' +
-              '<strong>Importação automática com IA:</strong> Use a skill <code>account-powermap</code> no Joule para ' +
+              '<strong>Importação automática com IA:</strong> Use a skill <code>account-powermap</code> no seu assistente de IA para ' +
               'gerar o organograma completo de qualquer empresa com pesquisa automática e QA. ' +
               'Cole o output no botão "Importar Powermap" que criará um mapa automaticamente.' +
             '</div>' +

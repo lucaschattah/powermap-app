@@ -1,13 +1,13 @@
 # Skill: account-powermap
 
-Use esta skill no Joule para gerar o organograma completo de uma empresa.
+Use esta skill no seu assistente de IA para gerar o organograma completo de uma empresa.
 
 ## Como usar
 
-No Joule, peça:
+No assistente, peça:
 > "Use a skill account-powermap para mapear os stakeholders da empresa [NOME DA EMPRESA]"
 
-O Joule irá pesquisar automaticamente, montar o organograma e gerar uma
+O assistente irá pesquisar automaticamente, montar o organograma e gerar uma
 tabela no formato abaixo. Copie o output completo e cole no botão
 "Importar Powermap" do app.
 
