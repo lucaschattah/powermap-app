@@ -640,8 +640,8 @@ sap.ui.define(
       // ---- Filtro por tag ----
       onDownloadSkill: function () {
         var a = document.createElement("a");
-        a.href = "assets/account-powermap.md";
-        a.download = "account-powermap-skill.md";
+        a.href = "assets/account-powermap.zip";
+        a.download = "account-powermap-skill.zip";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
