@@ -59,6 +59,7 @@ sap.ui.define(
           models.createJSONModel({ maps: [], busy: false, tagFilter: "" }),
           "mapList"
         );
+        this.byId("howItWorksHtml").setContent(this._buildHowItWorksHtml());
         this._dateFmt = DateFormat.getDateInstance({ style: "medium" });
 
         this._fnTagRemoveClick = this._onDocTagRemoveClick.bind(this);
@@ -637,6 +638,52 @@ sap.ui.define(
       },
 
       // ---- Filtro por tag ----
+      onDownloadSkill: function () {
+        var a = document.createElement("a");
+        a.href = "assets/account-powermap.md";
+        a.download = "account-powermap-skill.md";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      },
+
+      _buildHowItWorksHtml: function () {
+        return (
+          '<div class="pm-hiw">' +
+            '<div class="pm-hiw-steps">' +
+              '<div class="pm-hiw-step">' +
+                '<span class="pm-hiw-step__num">1</span>' +
+                '<div class="pm-hiw-step__body">' +
+                  '<span class="pm-hiw-step__title">Crie um Mapa</span>' +
+                  '<span class="pm-hiw-step__desc">Clique em "Novo Mapa", informe a empresa-alvo e um nome.<br>Um mapa por conta.</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="pm-hiw-sep" aria-hidden="true">›</div>' +
+              '<div class="pm-hiw-step">' +
+                '<span class="pm-hiw-step__num">2</span>' +
+                '<div class="pm-hiw-step__body">' +
+                  '<span class="pm-hiw-step__title">Adicione os Stakeholders</span>' +
+                  '<span class="pm-hiw-step__desc">Use o botão "+" no mapa para adicionar manualmente, ou importe um organograma completo gerado pela skill da Joule.</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="pm-hiw-sep" aria-hidden="true">›</div>' +
+              '<div class="pm-hiw-step">' +
+                '<span class="pm-hiw-step__num">3</span>' +
+                '<div class="pm-hiw-step__body">' +
+                  '<span class="pm-hiw-step__title">Classifique e Estrategize</span>' +
+                  '<span class="pm-hiw-step__desc">Clique nos chips de cada pessoa para definir relacionamento<br>(Mentor → Inimigo), perfil de comunicação e qualidade do contato.</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pm-hiw-skill-tip">' +
+              '<strong>Importação automática com IA:</strong> Use a skill <code>account-powermap</code> no Joule para ' +
+              'gerar o organograma completo de qualquer empresa com pesquisa automática e QA. ' +
+              'Cole o output no botão "Importar Powermap" que criará um mapa automaticamente.' +
+            '</div>' +
+          '</div>'
+        );
+      },
+
       onTagFilterChange: function (oEvent) {
         var sFilter = oEvent.getSource().getValue().toLowerCase().trim();
         this.getModel("mapList").setProperty("/tagFilter", sFilter);

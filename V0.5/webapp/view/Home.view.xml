@@ -41,6 +41,31 @@
     </headerContent>
 
     <content>
+      <!-- Como usar + download da skill -->
+      <Panel
+        id="howItWorksPanel"
+        width="auto"
+        expandable="true"
+        expanded="true"
+        class="sapUiSmallMarginBeginEnd sapUiTinyMarginTop"
+      >
+        <headerToolbar>
+          <Toolbar>
+            <Title text="{i18n>howItWorksTitle}" level="H4" />
+            <ToolbarSpacer />
+            <Button
+              icon="sap-icon://download"
+              text="{i18n>downloadSkillBtn}"
+              type="Transparent"
+              press=".onDownloadSkill"
+            />
+          </Toolbar>
+        </headerToolbar>
+        <content>
+          <core:HTML id="howItWorksHtml" sanitizeContent="false" />
+        </content>
+      </Panel>
+
       <!-- Mensagem quando não há mapas -->
       <IllustratedMessage
         illustrationType="sapIllus-NoEntries"

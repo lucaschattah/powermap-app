@@ -1054,3 +1054,81 @@
 .pm-import-dropzone__icon { font-size: 22px; color: var(--sapBrandColor, #0070f2); }
 .pm-import-dropzone.has-file .pm-import-dropzone__icon { color: var(--sapPositiveColor, #107e3e); }
 .pm-import-dropzone strong { color: var(--sapTextColor, #1d2d3e); }
+
+/* ===== HOW IT WORKS PANEL ======================================== */
+.pm-hiw {
+  padding: 1rem 1.5rem 1.25rem;
+}
+.pm-hiw-steps {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.pm-hiw-sep {
+  font-size: 20px;
+  color: var(--sapNeutralColor, #5f738c);
+  padding-top: 3px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.pm-hiw-step {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+.pm-hiw-step__num {
+  width: 26px; height: 26px; min-width: 26px;
+  border-radius: 50%;
+  background: var(--sapHighlightColor, #0a6ed1);
+  color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+.pm-hiw-step__title {
+  display: block;
+  font-weight: 600; font-size: 13px;
+  color: var(--sapTextColor, #32363a);
+  margin-bottom: 0.25rem;
+}
+.pm-hiw-step__desc {
+  display: block;
+  font-size: 12px;
+  color: var(--sapContent_LabelColor, #566474);
+  line-height: 1.55;
+}
+.pm-hiw-skill-tip {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--sapInformationBackground, #e8f4fd);
+  border-left: 3px solid var(--sapInformativeColor, #0a6ed1);
+  border-radius: 0 4px 4px 0;
+  font-size: 12px;
+  color: var(--sapTextColor, #32363a);
+  line-height: 1.6;
+}
+.pm-hiw-skill-tip code {
+  background: rgba(0,0,0,0.07);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: "Lucida Console", Consolas, monospace;
+  font-size: 11px;
+}
+
+/* dark mode overrides */
+.sapUiTheme-sap_horizon_dark .pm-hiw-step__num {
+  background: var(--sapHighlightColor, #1b90ff);
+  color: #0b1a2b; /* branco sobre este azul não atinge WCAG AA */
+}
+.sapUiTheme-sap_horizon_dark .pm-hiw-step__title { color: #ffffff; }
+.sapUiTheme-sap_horizon_dark .pm-hiw-step__desc  { color: rgba(255,255,255,0.78); }
+.sapUiTheme-sap_horizon_dark .pm-hiw-sep         { color: rgba(255,255,255,0.60); }
+.sapUiTheme-sap_horizon_dark .pm-hiw-skill-tip {
+  background: rgba(10,110,209,0.15);
+  color: #ffffff;
+  border-left-color: rgba(100,180,255,0.8);
+}
+.sapUiTheme-sap_horizon_dark .pm-hiw-skill-tip code { background: rgba(255,255,255,0.10); }
