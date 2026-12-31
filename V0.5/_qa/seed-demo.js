@@ -1,4 +1,4 @@
-/** Seeds a fictional demo power map. Run: node _qa/seed-demo.js  (prod: API=https://powermap.cfapps.br10.hana.ondemand.com/api) */
+/** Seeds a fictional demo power map. Run: node _qa/seed-demo.js  (prod: API=https://powermap.example.com/api) */
 const API = process.env.API || 'http://localhost:3001/api';
 const post = async (path, body) => {
   const r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });

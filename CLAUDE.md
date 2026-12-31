@@ -121,15 +121,15 @@ Equivalente no Linux/macOS: `ln -s ../V0.3/node_modules V0.4/node_modules`
 ```bash
 # 1. Garantir que V0.3/ está em disco (junction depende disso)
 # 2. Criar a junction (Windows Admin PowerShell):
-mklink /J "Desktop\Claude Workspace\Projects\Powermap App\V0.4\node_modules" \
-          "Desktop\Claude Workspace\Projects\Powermap App\V0.3\node_modules"
+mklink /J "V0.4\node_modules" \
+          "V0.3\node_modules"
 
 # 3. Copiar .env (já existe — contém DATABASE_URL)
 # O .env está em V0.4/ (não em V0.4/backend/)
 
 # 4. Criar o banco SQLite rodando a migration:
-cd "Desktop\Claude Workspace\Projects\Powermap App\V0.4\backend"
-DATABASE_URL="file:C:/Users/I768906/powermap-v04-dev.db" npx prisma migrate deploy
+cd "V0.4\backend"
+DATABASE_URL="file:./powermap-v04-dev.db" npx prisma migrate deploy
 ```
 
 ### QA Iterativo (obrigatório)

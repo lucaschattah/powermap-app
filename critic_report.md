@@ -1,6 +1,6 @@
 # Goldfish Review Report
 
-**Target:** `C:\Users\I768906\Desktop\Claude Workspace\Projects\Powermap App\CLAUDE.md` (lines 1–492)
+**Target:** `CLAUDE.md` (lines 1–492)
 
 ---
 

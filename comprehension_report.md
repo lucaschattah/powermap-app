@@ -1,6 +1,6 @@
 # Comprehension Review — PowerMap V0.4 CLAUDE.md
 
-Target: `C:\Users\I768906\Desktop\Claude Workspace\Projects\Powermap App\CLAUDE.md`
+Target: `CLAUDE.md`
 Stage: 6 (Comprehension Test)
 
 ---

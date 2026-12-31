@@ -1,6 +1,6 @@
 # Consolidated EGM Review Report — PowerMap V0.4 CLAUDE.md
 
-**Target:** `C:\Users\I768906\Desktop\Claude Workspace\Projects\Powermap App\CLAUDE.md`
+**Target:** `CLAUDE.md`
 **Stages run:** 5 (Initial Zoom Out) → 6 (Comprehension) → 7 (Critic) → 8 (Intermediate Zoom Out) → 9 (Implementation Readiness)
 **Mode:** Uninterrupted Consolidated
 

@@ -1,7 +1,7 @@
 # Stage 8 — Intermediate Zoom Out Report
 ## PowerMap V0.4 CLAUDE.md
 
-**Target:** `C:\Users\I768906\Desktop\Claude Workspace\Projects\Powermap App\CLAUDE.md`
+**Target:** `CLAUDE.md`
 **Prior stages consumed:** Stage 5 Zoom Out, Stage 6 Comprehension, Stage 7 Critic
 
 ## Reviewer Status

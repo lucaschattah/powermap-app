@@ -17,4 +17,4 @@ applications:
       PG_SCHEMA: powermap
       PG_CONNECTION_LIMIT: "3"
     services:
-      - BTM-BR-db
+      - powermap-db
